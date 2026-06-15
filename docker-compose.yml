@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  nemotron_dev:
+    build: .
+    container_name: nemotron_explorer
+    volumes:
+      - ./:/app
+    # Configuración para usar la RTX 4060 Ti
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    ipc: host # Importante para PyTorch DataLoader y memoria compartida
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HF_HOME=/app/.cache/huggingface # Guardar los pesos descargados localmente
